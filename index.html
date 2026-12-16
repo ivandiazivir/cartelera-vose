@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartelera VOSE Barcelona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a0c;--band:#5c1322;--panel:#1c1013;--panel2:#241519;--line:#3b242a;--ink:#f6eee8;--mute:#bba9a2;--acc:#ff6a4d;--acc2:#ffd9cf;--ok:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc2)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--band);background-image:radial-gradient(120% 140% at 85% -20%,#8d1f33 0,transparent 60%);border-bottom:6px solid var(--acc)}
+header .wrap{padding-top:26px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+h1{font:800 clamp(34px,6vw,52px)/1.02 "Big Shoulders Display",Impact,sans-serif;margin:0;letter-spacing:.01em}
+h1 span{display:block;font-size:.5em;font-weight:700;color:var(--acc2);letter-spacing:.04em}
+.upd{color:#f3d6cf;font-size:15px;max-width:34em}
+.upd b{color:#fff}
+.stats{display:flex;gap:22px;margin-top:6px}
+.stats div{font:800 30px/1 "Big Shoulders Display",sans-serif}
+.stats small{display:block;font:500 13px/1.3 "Instrument Sans",sans-serif;color:#f0c9c0}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(18,10,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;align-items:center}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{font-weight:500;opacity:.75;margin-left:4px}
+.filters{display:grid;gap:12px;padding:18px 0 6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 14px;min-height:44px;text-align:center;line-height:1.15}
+.chip small{display:block;font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0a08}
+.chip[aria-pressed=true] small{color:#3d1610}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
+select{flex:1 1 220px;max-width:340px}
+input[type=search]{flex:1 1 200px;max-width:320px}
+.seg{display:grid;grid-template-columns:repeat(4,auto);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:8px 14px;min-height:44px}
+@media(max-width:600px){.seg{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}select,input[type=search]{max-width:none}}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg small{color:inherit;opacity:.7;font-size:13px;margin-left:3px}
+.summary{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;padding-bottom:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card-h{padding:16px 16px 12px;border-bottom:1px solid var(--line);background:var(--panel2);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.card-h .ti{flex:1 1 auto;padding-top:2px}
+.po{flex:none;width:84px;height:112px;border-radius:8px;background-color:var(--bg);background-repeat:no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.45);border:1px solid var(--line);display:grid;place-items:center;font:800 38px/1 "Big Shoulders Display",sans-serif;color:var(--line)}
+.card h2{font:800 27px/1.05 "Big Shoulders Display",sans-serif;margin:0 0 6px;letter-spacing:.01em}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.meta{color:var(--mute);font-size:14px}
+.hide{flex:none;background:transparent;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--mute);font-size:18px}
+.hide:hover{color:var(--ink);border-color:var(--mute)}
+.cines{padding:6px 16px 14px}
+.cine{padding:10px 0;border-bottom:1px dashed var(--line)}
+.cine:last-child{border-bottom:0}
+.cine h3{font-size:15px;margin:0 0 6px;font-weight:700;color:var(--acc2)}
+.dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 10px;align-items:baseline}
+.dl dt{font-size:14px;color:var(--mute);text-transform:capitalize}
+.dl dd{margin:0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.t{display:inline-block;background:#2e1b20;border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums;font-size:15px}
+a.t{color:inherit;text-decoration:none;padding:8px 10px;border:1px solid #4a2a31;transition:background .15s,border-color .15s}
+a.t:hover,a.t:focus-visible{background:var(--acc);border-color:var(--acc);color:#1a0a08}
+a.t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.taq{font-weight:400;font-size:13px;color:var(--mute)}
+.v{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.more{background:transparent;border:0;color:var(--acc2);padding:10px 0 0;min-height:44px;font-weight:600;text-align:left}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:28px;margin:22px 0;max-width:640px}
+.empty h2{font:800 26px/1.1 "Big Shoulders Display",sans-serif;margin:0 0 8px}
+.mine{max-width:760px;padding:18px 0 30px}
+.mine-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.list li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.list li .tt{flex:1;font-weight:600}
+ul.list li.off .tt{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--acc)}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:44px;height:44px;padding:0 12px}
+.ib:disabled{opacity:.3;cursor:default}
+.ib.x:not(:disabled):hover{border-color:var(--acc);color:var(--acc)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
+footer ul{padding-left:18px;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:600px){.stats{gap:16px}.card h2{font-size:24px}.dl{grid-template-columns:4.6em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+<script>
+(()=>{const datos=fetch('datos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw {code:r.status};return r.json()});
+const snap=(id,d)=>({id,exists:d!==undefined,data:()=>d,metadata:{fromCache:false}});
+const db={doc:()=>({onSnapshot:(ok,err)=>{datos.then(j=>ok(snap('actual',j.meta)),err)}}),
+collection:()=>({onSnapshot:(ok,err)=>{datos.then(j=>{const docs=j.partes.map((p,i)=>snap(String(i+1),p));ok({docs,empty:!docs.length,metadata:{fromCache:false}})},err)}})};
+window.claude={use:async n=>n==='db'?db:null};})();
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1><span>Barcelona · próximos 7 días</span>Cartelera VOSE</h1>
+      <div class="upd" id="upd">Cargando la cartelera…</div>
+    </div>
+    <div class="stats" id="stats" hidden>
+      <div id="sPel">0<small>películas</small></div>
+      <div id="sCin">0<small>cines</small></div>
+      <div id="sSes">0<small>sesiones</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tabC" aria-selected="true" aria-controls="viewC">Cartelera</button>
+    <button class="tab" role="tab" id="tabM" aria-selected="false" aria-controls="viewM">Mis películas<span class="n" id="nOcultas"></span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="viewC" role="tabpanel" aria-labelledby="tabC">
+    <div class="filters" id="filters" hidden>
+      <div class="days" id="days" role="group" aria-label="Día"></div>
+      <div class="row">
+        <select id="cine" aria-label="Cine"><option value="">Todos los cines</option></select>
+        <div class="seg" id="franja" role="group" aria-label="Franja horaria">
+          <button data-f="" aria-pressed="true">Todo el día</button>
+          <button data-f="m" aria-pressed="false">Mañana<small>&lt;14 h</small></button>
+          <button data-f="t" aria-pressed="false">Tarde<small>14–20 h</small></button>
+          <button data-f="n" aria-pressed="false">Noche<small>≥20 h</small></button>
+        </div>
+        <input type="search" id="q" placeholder="Buscar película" aria-label="Buscar película">
+      </div>
+    </div>
+    <p class="summary" id="summary"></p>
+    <div class="grid" id="grid"></div>
+    <div id="msg"></div>
+  </section>
+
+  <section id="viewM" role="tabpanel" aria-labelledby="tabM" hidden>
+    <div class="mine">
+      <div class="mine-top">
+        <p class="summary" id="mineSum" style="margin:0"></p>
+        <button class="btn" id="showAll">Mostrar todas de nuevo</button>
+      </div>
+      <ul class="list" id="mineList"></ul>
+      <div id="mineMsg"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Solo sesiones en versión original (VOSE, VOSC, VOSI y películas españolas en su idioma original). Las dobladas no aparecen. Los datos se recogen cada mañana de las webs de los cines y de Filmaffinity; confirma la sesión en la web del cine antes de ir.</p>
+    <p>Tus películas ocultas se guardan solo para ti y no se pierden al actualizarse la cartelera.</p>
+    <div id="src"></div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = t => String(t || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const pad = n => String(n).padStart(2, '0');
+const isoLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const VERS = {VOSE:'VOSE', VOSC:'VOSC', VOSI:'VOSI', VOS:'VOS', VO:'VO'};
+const VTIP = {VOSE:'Versión original con subtítulos en castellano', VOSC:'Versión original con subtítulos en catalán', VOSI:'Versión original con subtítulos en inglés', VOS:'Versión original subtitulada', VO:'Versión original (película en castellano o catalán)'};
+const LS = 'vose-bcn-ocultas-v1';
+const LIMIT = 4;
+
+let data = null, hidden = new Set(), loaded = false, uid = null, db = null, saving = Promise.resolve();
+const st = {dia:'', cine:'', franja:'', q:''};
+const expanded = new Set();
+
+try { hidden = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch (e) {}
+
+function fmtUpdated(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const day = d.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+  const t = d.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+  return day + ' a las ' + t;
+}
+function dayLabel(s, short) {
+  const d = parseDay(s), today = new Date(); today.setHours(0,0,0,0);
+  const diff = Math.round((d - today) / 864e5);
+  const wd = d.toLocaleDateString('es-ES', {weekday:'short'}).replace('.', '');
+  if (short === 'mes') return d.getDate() + ' ' + d.toLocaleDateString('es-ES', {month:'short'}).replace('.', '');
+  if (short) return wd + ' ' + d.getDate();
+  if (diff === 0) return 'Hoy';
+  if (diff === 1) return 'Mañana';
+  return wd.charAt(0).toUpperCase() + wd.slice(1);
+}
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const franjaOf = h => { const x = parseInt(h, 10); return x < 14 ? 'm' : x < 20 ? 't' : 'n'; };
+
+function nowState() {
+  const n = new Date();
+  return {today: isoLocal(n), hm: pad(n.getHours()) + ':' + pad(n.getMinutes())};
+}
+
+// Sesiones visibles de una película con los filtros actuales
+function sessionsOf(p, ignoreDay) {
+  const {today, hm} = nowState();
+  const out = [];
+  for (const s of p.sesiones || []) {
+    if (!s || typeof s.fecha !== 'string') continue;
+    if (s.fecha < today) continue;
+    if (!ignoreDay && st.dia && s.fecha !== st.dia) continue;
+    if (st.cine && s.cine !== st.cine) continue;
+    const cs = Array.isArray(s.c) ? s.c : [], horas = [], c = [];
+    (s.horas || []).forEach((h, i) => {
+      if ((s.fecha > today || h >= hm) && (!st.franja || franjaOf(h) === st.franja)) { horas.push(h); c.push(cs[i]); }
+    });
+    if (horas.length) out.push({...s, horas, c});
+  }
+  return out;
+}
+
+function allDays() {
+  const {today} = nowState();
+  const set = new Set();
+  for (const p of data.peliculas || []) for (const s of p.sesiones || []) if (s.fecha >= today) set.add(s.fecha);
+  return [...set].sort().slice(0, 7);
+}
+
+function renderFilters() {
+  if (!data) return;
+  const days = allDays();
+  if (st.dia && !days.includes(st.dia)) st.dia = '';
+  $('#days').innerHTML = [`<button class="chip" data-d="" aria-pressed="${!st.dia}">Todos<small>7 días</small></button>`]
+    .concat(days.map(d => `<button class="chip" data-d="${esc(d)}" aria-pressed="${st.dia === d}">${esc(dayLabel(d))}<small>${esc(dayLabel(d, 'mes'))}</small></button>`)).join('');
+  const cines = [...new Set((data.peliculas || []).flatMap(p => (p.sesiones || []).map(s => s.cine)))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'es'));
+  if (st.cine && !cines.includes(st.cine)) st.cine = '';
+  $('#cine').innerHTML = '<option value="">Todos los cines</option>' + cines.map(c => `<option value="${esc(c)}"${st.cine === c ? ' selected' : ''}>${esc(c)}</option>`).join('');
+}
+
+// Enlace de compra de una hora: meta.compra[cine] = [principio, final] comunes del cine,
+// y s.c[i] = la parte propia de esa sesion.
+function buyUrl(cine, code) {
+  const t = data && data.compra && data.compra[cine];
+  const pre = Array.isArray(t) ? t[0] : t, suf = Array.isArray(t) ? (t[1] || '') : '';
+  if (typeof pre !== 'string' || typeof suf !== 'string' || typeof code !== 'string') return '';
+  const u = pre + code + suf;
+  return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+}
+const taquilla = c => Array.isArray(data && data.taquilla) && data.taquilla.includes(c);
+
+// Portada: casilla p de la cuadricula de portadas (archivo del propio Artefacto, ver meta.portadas).
+function poster(p) {
+  const g = data && data.portadas, W = 84, H = 112;
+  const ok = g && /^portadas\/\d{12}\.jpg$/.test(g.archivo || '') && g.cols > 0 && g.n > 0 &&
+    Number.isInteger(p.p) && p.p >= 0 && p.p < g.n;
+  if (!ok) return `<div class="po" aria-hidden="true">${esc((p.titulo || '?').trim().charAt(0).toUpperCase())}</div>`;
+  const cols = Math.floor(g.cols), rows = Math.ceil(g.n / cols);
+  const st = `background-image:url(${g.archivo});background-size:${cols * W}px ${rows * H}px;background-position:-${(p.p % cols) * W}px -${Math.floor(p.p / cols) * H}px`;
+  return `<div class="po" role="img" aria-label="Portada de ${esc(p.titulo)}" style="${st}"></div>`;
+}
+
+function filmCard(p, ses) {
+  const byCine = new Map();
+  for (const s of ses) { if (!byCine.has(s.cine)) byCine.set(s.cine, []); byCine.get(s.cine).push(s); }
+  const cines = [...byCine.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+  const key = norm(p.titulo);
+  const open = expanded.has(key);
+  const shown = open ? cines : cines.slice(0, LIMIT);
+  const meta = [p.genero, p.duracion ? Math.floor(p.duracion / 60) + ' h ' + pad(p.duracion % 60) + ' min' : ''].filter(Boolean).map(esc).join(' · ');
+  const title = /^https:\/\//.test(p.url || '') ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>` : esc(p.titulo);
+  const body = shown.map(([cine, list]) => {
+    const byDay = new Map();
+    for (const s of list) { if (!byDay.has(s.fecha)) byDay.set(s.fecha, []); byDay.get(s.fecha).push(s); }
+    const rows = [...byDay.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([d, arr]) => {
+      const items = arr.flatMap(s => s.horas.map((h, i) => ({h, v: s.version, u: buyUrl(cine, (s.c || [])[i])}))).sort((a, b) => a.h < b.h ? -1 : 1);
+      const vs = [...new Set(items.map(i => i.v))];
+      const chips = items.map(i => (i.u
+        ? `<a class="t" href="${esc(i.u)}" target="_blank" rel="noopener" title="Comprar entradas · ${esc(i.h)} · ${esc(cine)}" aria-label="Comprar entradas para las ${esc(i.h)} del ${esc(dayLabel(d, true))} en ${esc(cine)}">${esc(i.h)}</a>`
+        : `<span class="t">${esc(i.h)}</span>`) + `${vs.length > 1 ? `<span class="v" title="${esc(VTIP[i.v] || i.v)}">${esc(VERS[i.v] || i.v)}</span>` : ''}`).join('');
+      const tag = vs.length === 1 ? `<span class="v" title="${esc(VTIP[vs[0]] || vs[0])}">${esc(VERS[vs[0]] || vs[0])}</span>` : '';
+      return `<dt>${esc(dayLabel(d, true))}</dt><dd>${chips}${tag}</dd>`;
+    }).join('');
+    return `<div class="cine"><h3>${esc(cine)}${taquilla(cine) ? ' <span class="taq">· entradas solo en taquilla</span>' : ''}</h3><dl class="dl">${rows}</dl></div>`;
+  }).join('');
+  const more = cines.length > LIMIT ? `<button class="more" data-more="${esc(key)}">${open ? 'Ver menos cines' : 'Ver ' + (cines.length - LIMIT) + ' cines más'}</button>` : '';
+  return `<article class="card"><div class="card-h">${poster(p)}<div class="ti"><h2>${title}</h2><div class="meta">${meta || '&nbsp;'}</div></div><button class="hide" data-hide="${esc(key)}" title="Quitar de la cartelera" aria-label="Quitar ${esc(p.titulo)} de la cartelera">✕</button></div><div class="cines">${body}${more}</div></article>`;
+}
+
+function render() {
+  if (!loaded) return;
+  const pel = (data && data.peliculas) || [];
+  const nOff = [...hidden].filter(k => pel.some(p => norm(p.titulo) === k)).length;
+  $('#nOcultas').textContent = nOff ? '· ' + plural(nOff, 'oculta', 'ocultas') : '';
+  renderMine();
+  if (!data || !pel.length) {
+    $('#filters').hidden = true; $('#stats').hidden = true; $('#grid').innerHTML = ''; $('#summary').textContent = '';
+    $('#upd').textContent = data && data.actualizado ? 'Actualizado el ' + fmtUpdated(data.actualizado) : 'Sin datos todavía';
+    $('#msg').innerHTML = `<div class="empty"><h2>Todavía no hay sesiones guardadas</h2><p>La base de datos de la cartelera está vacía. Se rellena sola cada mañana con las sesiones en versión original de los próximos 7 días. No se muestra nada inventado mientras tanto.</p></div>`;
+    return;
+  }
+  $('#msg').innerHTML = '';
+  $('#filters').hidden = false;
+  $('#upd').innerHTML = 'Actualizado el <b>' + esc(fmtUpdated(data.actualizado)) + '</b>' +
+    (Array.isArray(data.avisos) && data.avisos.length ? '<br><small>' + data.avisos.map(esc).join(' ') + '</small>' : '');
+  const q = norm(st.q);
+  const list = [];
+  for (const p of pel) {
+    if (hidden.has(norm(p.titulo))) continue;
+    if (q && !norm(p.titulo).includes(q)) continue;
+    const ses = sessionsOf(p);
+    if (ses.length) list.push([p, ses]);
+  }
+  list.sort((a, b) => a[0].titulo.localeCompare(b[0].titulo, 'es'));
+  const nSes = list.reduce((n, [, s]) => n + s.reduce((m, x) => m + x.horas.length, 0), 0);
+  const nCin = new Set(list.flatMap(([, s]) => s.map(x => x.cine))).size;
+  $('#stats').hidden = false;
+  $('#sPel').firstChild.nodeValue = list.length;
+  $('#sCin').firstChild.nodeValue = nCin;
+  $('#sSes').firstChild.nodeValue = nSes;
+  $('#summary').textContent = list.length
+    ? plural(list.length, 'película', 'películas') + ' en ' + plural(nCin, 'cine', 'cines') + (st.dia ? ' · ' + dayLabel(st.dia) + ', ' + dayLabel(st.dia, 'mes') : '') + (nOff ? ' · ' + plural(nOff, 'oculta', 'ocultas') + ' en Mis películas' : '') + ' · toca una hora para comprar la entrada'
+    : '';
+  $('#grid').innerHTML = list.map(([p, s]) => filmCard(p, s)).join('');
+  if (!list.length) $('#msg').innerHTML = `<div class="empty"><h2>Nada con estos filtros</h2><p>No hay sesiones en VOSE que coincidan. Prueba con otro día, otro cine u otra franja.</p></div>`;
+}
+
+function renderMine() {
+  const pel = (data && data.peliculas) || [];
+  const titles = [...new Map(pel.map(p => [norm(p.titulo), p.titulo])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  const off = titles.filter(([k]) => hidden.has(k)).length;
+  $('#mineSum').textContent = titles.length ? plural(titles.length, 'película', 'películas') + ' · ' + plural(off, 'oculta', 'ocultas') : '';
+  $('#showAll').disabled = !off;
+  $('#mineList').innerHTML = titles.map(([k, t]) => {
+    const h = hidden.has(k);
+    return `<li class="${h ? 'off' : ''}"><span class="tt">${esc(t)}</span><button class="ib x" data-hide="${esc(k)}" ${h ? 'disabled' : ''} aria-label="Quitar ${esc(t)}" title="Quitar">✕</button><button class="ib" data-show="${esc(k)}" ${h ? '' : 'disabled'} aria-label="Restaurar ${esc(t)}" title="Restaurar">↺ Restaurar</button></li>`;
+  }).join('');
+  $('#mineMsg').innerHTML = titles.length ? '' : `<div class="empty"><h2>Sin películas</h2><p>Cuando la cartelera tenga datos, aquí aparecerán todos los títulos.</p></div>`;
+}
+
+function persist() {
+  const arr = [...hidden].sort();
+  try { localStorage.setItem(LS, JSON.stringify(arr)); } catch (e) {}
+  if (db && uid) {
+    saving = saving.then(() => db.doc('data/users/' + uid + '/prefs').set({ocultas: arr})).catch(() => {});
+  }
+}
+function setHidden(k, on) { if (on) hidden.add(k); else hidden.delete(k); persist(); render(); }
+
+$('#days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; st.dia = b.dataset.d; renderFilters(); render(); });
+$('#cine').addEventListener('change', e => { st.cine = e.target.value; render(); });
+$('#franja').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; st.franja = b.dataset.f; for (const x of $('#franja').children) x.setAttribute('aria-pressed', x === b); render(); });
+$('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
+document.addEventListener('click', e => {
+  const h = e.target.closest('[data-hide]'); if (h && !h.disabled) { setHidden(h.dataset.hide, true); return; }
+  const s = e.target.closest('[data-show]'); if (s && !s.disabled) { setHidden(s.dataset.show, false); return; }
+  const m = e.target.closest('[data-more]'); if (m) { const k = m.dataset.more; expanded.has(k) ? expanded.delete(k) : expanded.add(k); render(); }
+});
+$('#showAll').addEventListener('click', () => { hidden.clear(); persist(); render(); });
+function showTab(m) {
+  $('#tabC').setAttribute('aria-selected', !m); $('#tabM').setAttribute('aria-selected', m);
+  $('#viewC').hidden = m; $('#viewM').hidden = !m;
+  try { history.replaceState(null, '', m ? '#mis-peliculas' : '#cartelera'); } catch (e) {}
+}
+$('#tabC').addEventListener('click', () => showTab(false));
+$('#tabM').addEventListener('click', () => showTab(true));
+if (location.hash === '#mis-peliculas') showTab(true);
+window.addEventListener('hashchange', () => showTab(location.hash === '#mis-peliculas'));
+
+function renderSources() {
+  const f = (data && data.fuentes) || [];
+  $('#src').innerHTML = f.length ? 'Fuentes:<ul>' + f.map(x => `<li>${/^https:\/\//.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nombre)}</a>` : esc(x.nombre)}</li>`).join('') + '</ul>' : '';
+}
+
+function fail(text) {
+  loaded = true;
+  $('#upd').textContent = text;
+  $('#msg').innerHTML = `<div class="empty"><h2>No se puede mostrar la cartelera</h2><p>${esc(text)}</p></div>`;
+}
+
+(async () => {
+  if (!window.claude || !window.claude.use) { fail('Abre esta página en Claude para ver la cartelera.'); return; }
+  db = await window.claude.use('db');
+  if (!db) { fail('No se puede conectar con la base de datos de la cartelera. Inicia sesión en Claude y vuelve a abrirla.'); return; }
+  let timer = setTimeout(() => { if (!loaded) $('#upd').textContent = 'La cartelera está tardando en cargar…'; }, 10000);
+  // cartelera/actual = datos generales; cartelera/actual/partes/<n> = películas repartidas en trozos
+  let meta = null, parts = null, metaOk = false, partsOk = false;
+  const combine = () => {
+    if (!metaOk || !partsOk) return;
+    clearTimeout(timer); loaded = true;
+    if (!meta) { data = null; }
+    else {
+      const n = Number(meta.partes) || 0;
+      const pel = [];
+      for (const d of parts) { const i = Number(d.id); if (i >= 1 && i <= n) for (const p of (d.data().peliculas || [])) if (p && typeof p.titulo === 'string') pel.push(p); }
+      data = {...meta, peliculas: pel};
+    }
+    renderFilters(); renderSources(); render();
+  };
+  const onErr = err => { clearTimeout(timer); fail('No se ha podido leer la cartelera (' + (err && err.code || 'error') + ').'); };
+  db.doc('cartelera/actual').onSnapshot(snap => {
+    if (snap.metadata.fromCache && !snap.exists) return;
+    meta = snap.exists ? snap.data() : null; metaOk = true; combine();
+  }, onErr);
+  db.collection('cartelera/actual/partes').onSnapshot(snap => {
+    if (snap.metadata.fromCache && snap.empty) return;
+    parts = snap.docs.filter(d => d.exists); partsOk = true; combine();
+  }, onErr);
+  try {
+    const user = await window.claude.use('user');
+    uid = user ? await user.id() : null;
+    if (uid) {
+      const s = await db.doc('data/users/' + uid + '/prefs').get();
+      if (s.exists && !s.metadata.fromCache) {
+        const saved = s.data().ocultas;
+        if (Array.isArray(saved)) { hidden = new Set(saved.filter(x => typeof x === 'string')); try { localStorage.setItem(LS, JSON.stringify([...hidden])); } catch (e) {} render(); }
+      } else if (!s.exists && !s.metadata.fromCache && hidden.size) {
+        persist();
+      }
+    }
+  } catch (e) { uid = null; }
+})();
+// Refresca cada 5 minutos para ocultar las sesiones que ya han empezado
+setInterval(render, 300000);
+}
+</script>
+</body>
+</html>
