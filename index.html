@@ -166,6 +166,11 @@ window.claude={use:async n=>n==='db'?db:null};})();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = t => String(t || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Identidad de una película para ocultarla: ignora paréntesis, coletillas (reestreno, 4K…) y artículo inicial.
+// Aplicarla dos veces da lo mismo, así que sirve también para las listas guardadas antes.
+const clave = t => norm(String(t || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' '))
+  .replace(/( (reestreno|re estreno|4k|vose|remasterizad[ao]))+$/, '')
+  .replace(/^((the|el|la|los|las|le|les) )+/, '') || norm(t);
 const pad = n => String(n).padStart(2, '0');
 const isoLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -178,7 +183,7 @@ let data = null, hidden = new Set(), loaded = false, uid = null, db = null, savi
 const st = {dia:'', cine:'', franja:'', q:''};
 const expanded = new Set();
 
-try { hidden = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch (e) {}
+try { hidden = new Set(JSON.parse(localStorage.getItem(LS) || '[]').map(clave)); } catch (e) {}
 
 function fmtUpdated(iso) {
   const d = new Date(iso);
@@ -267,7 +272,7 @@ function filmCard(p, ses) {
   const byCine = new Map();
   for (const s of ses) { if (!byCine.has(s.cine)) byCine.set(s.cine, []); byCine.get(s.cine).push(s); }
   const cines = [...byCine.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es'));
-  const key = norm(p.titulo);
+  const key = clave(p.titulo);
   const open = expanded.has(key);
   const shown = open ? cines : cines.slice(0, LIMIT);
   const meta = [p.genero, p.duracion ? Math.floor(p.duracion / 60) + ' h ' + pad(p.duracion % 60) + ' min' : ''].filter(Boolean).map(esc).join(' · ');
@@ -293,7 +298,7 @@ function filmCard(p, ses) {
 function render() {
   if (!loaded) return;
   const pel = (data && data.peliculas) || [];
-  const nOff = [...hidden].filter(k => pel.some(p => norm(p.titulo) === k)).length;
+  const nOff = [...hidden].filter(k => pel.some(p => clave(p.titulo) === k)).length;
   $('#nOcultas').textContent = nOff ? '· ' + plural(nOff, 'oculta', 'ocultas') : '';
   renderMine();
   if (!data || !pel.length) {
@@ -309,7 +314,7 @@ function render() {
   const q = norm(st.q);
   const list = [];
   for (const p of pel) {
-    if (hidden.has(norm(p.titulo))) continue;
+    if (hidden.has(clave(p.titulo))) continue;
     if (q && !norm(p.titulo).includes(q)) continue;
     const ses = sessionsOf(p);
     if (ses.length) list.push([p, ses]);
@@ -330,7 +335,7 @@ function render() {
 
 function renderMine() {
   const pel = (data && data.peliculas) || [];
-  const titles = [...new Map(pel.map(p => [norm(p.titulo), p.titulo])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  const titles = [...new Map(pel.map(p => [clave(p.titulo), p.titulo])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'es'));
   const off = titles.filter(([k]) => hidden.has(k)).length;
   $('#mineSum').textContent = titles.length ? plural(titles.length, 'película', 'películas') + ' · ' + plural(off, 'oculta', 'ocultas') : '';
   $('#showAll').disabled = !off;
@@ -416,7 +421,7 @@ function fail(text) {
       const s = await db.doc('data/users/' + uid + '/prefs').get();
       if (s.exists && !s.metadata.fromCache) {
         const saved = s.data().ocultas;
-        if (Array.isArray(saved)) { hidden = new Set(saved.filter(x => typeof x === 'string')); try { localStorage.setItem(LS, JSON.stringify([...hidden])); } catch (e) {} render(); }
+        if (Array.isArray(saved)) { hidden = new Set(saved.filter(x => typeof x === 'string').map(clave)); try { localStorage.setItem(LS, JSON.stringify([...hidden])); } catch (e) {} render(); }
       } else if (!s.exists && !s.metadata.fromCache && hidden.size) {
         persist();
       }
